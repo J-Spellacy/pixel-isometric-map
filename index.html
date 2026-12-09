@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+  <body style="margin: 0">
+    <canvas id="canvas"></canvas>
+
+    <script>
+      const canvas = document.getElementById("canvas");
+      const context = canvas.getContext("2d");
+
+      function draw() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        context.beginPath();
+        context.arc(canvas.width / 2, canvas.height / 2, 40, 0, Math.PI * 2);
+        context.fillStyle = "steelblue";
+        context.fill();
+      }
+
+      window.addEventListener("resize", draw);
+      draw();
+    </script>
+  </body>
+</html>
