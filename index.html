@@ -11,10 +11,35 @@
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
 
-        context.beginPath();
-        context.arc(canvas.width / 2, canvas.height / 2, 40, 0, Math.PI * 2);
-        context.fillStyle = "steelblue";
-        context.fill();
+        const tileWidth = 64;
+        const tileHeight = tileWidth / 2;
+        const gridSize = 12;
+        const originX = canvas.width / 2;
+        const originY = Math.max(tileHeight, (canvas.height - gridSize * tileHeight) / 2);
+
+        context.fillStyle = "#dfe8ed";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.lineJoin = "round";
+
+        for (let row = 0; row < gridSize; row++) {
+          for (let column = 0; column < gridSize; column++) {
+            const x = originX + (column - row) * tileWidth / 2;
+            const y = originY + (column + row) * tileHeight / 2;
+
+            context.beginPath();
+            context.moveTo(x, y);
+            context.lineTo(x + tileWidth / 2, y + tileHeight / 2);
+            context.lineTo(x, y + tileHeight);
+            context.lineTo(x - tileWidth / 2, y + tileHeight / 2);
+            context.closePath();
+
+            context.fillStyle = (row + column) % 2 === 0 ? "#a8c7aa" : "#b7d2b9";
+            context.fill();
+            context.strokeStyle = "#6d8f73";
+            context.lineWidth = 1;
+            context.stroke();
+          }
+        }
       }
 
       window.addEventListener("resize", draw);
